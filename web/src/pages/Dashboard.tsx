@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { api, money, type Dashboard as D, type Meta, type User } from '../api'
 
-const STATUS_COLOR: Record<string, string> = { 待補資料: '#f59e0b', 線索: '#60a5fa', 進行中: '#34d399', 已成交: '#16a34a', 未成交結案: '#9ca3af' }
+const STATUS_COLOR: Record<string, string> = { 待補資料: '#d49a3a', 線索: '#5d7f9f', 進行中: '#2f6b55', 已成交: '#c2402b', 未成交結案: '#a59d8c' }
 const wan = (n: number) => (n >= 1e8 ? (n / 1e8).toFixed(1) + ' 億' : n >= 1e4 ? Math.round(n / 1e4).toLocaleString('zh-TW') + ' 萬' : money(n))
 
 function Kpi({ label, value, sub, tone, href }: { label: string; value: string; sub?: string; tone?: string; href?: string }) {
@@ -31,7 +31,7 @@ function Donut({ data }: { data: D['statuses'] }) {
   return (
     <div className="donut-wrap">
       <svg viewBox="0 0 140 140" width="150" height="150" role="img" aria-label="案件狀態分布">
-        <circle cx="70" cy="70" r={r} fill="none" stroke="#eef0f3" strokeWidth="18" />
+        <circle cx="70" cy="70" r={r} fill="none" stroke="var(--line)" strokeWidth="18" />
         {data.filter(d => d.count > 0).map(d => {
           const len = (d.count / total) * c
           const el = <circle key={d.status} cx="70" cy="70" r={r} fill="none" stroke={STATUS_COLOR[d.status]} strokeWidth="18"
@@ -39,7 +39,7 @@ function Donut({ data }: { data: D['statuses'] }) {
           off += len; return el
         })}
         <text x="70" y="68" textAnchor="middle" fontSize="22" fontWeight="700" fill="currentColor">{total}</text>
-        <text x="70" y="86" textAnchor="middle" fontSize="11" fill="#6b7785">全部案件</text>
+        <text x="70" y="86" textAnchor="middle" fontSize="11" fill="var(--muted)">全部案件</text>
       </svg>
       <ul className="legend-list">
         {data.map(d => <li key={d.status}><span className="dot" style={{ background: STATUS_COLOR[d.status] }} />{d.status}<b>{d.count}</b></li>)}
@@ -57,15 +57,15 @@ function Trend({ data }: { data: D['trend'] }) {
     <svg viewBox={`0 0 ${W} ${H}`} className="chart" role="img" aria-label="每週報價金額">
       {[0, 0.5, 1].map(t => {
         const y = pt + (H - pt - pb) * (1 - t)
-        return <g key={t}><line x1={pl} x2={W - pr} y1={y} y2={y} stroke="var(--line)" /><text x={pl - 6} y={y + 4} textAnchor="end" fontSize="10" fill="#6b7785">{wan(max * t)}</text></g>
+        return <g key={t}><line x1={pl} x2={W - pr} y1={y} y2={y} stroke="var(--line)" /><text x={pl - 6} y={y + 4} textAnchor="end" fontSize="10" fill="var(--muted)">{wan(max * t)}</text></g>
       })}
       {data.map((d, i) => {
         const h = (H - pt - pb) * (d.amount / max)
         const x = pl + i * bw + bw * 0.18
         return (
           <g key={d.week}>
-            <rect x={x} y={H - pb - h} width={bw * 0.64} height={Math.max(h, 1)} rx="4" fill="var(--brand)"><title>{`${d.week} 起：${d.count} 份，${money(d.amount)} 元`}</title></rect>
-            <text x={x + bw * 0.32} y={H - 10} textAnchor="middle" fontSize="10" fill="#6b7785">{d.week.slice(5).replace('-', '/')}</text>
+            <rect x={x} y={H - pb - h} width={bw * 0.64} height={Math.max(h, 1)} rx="1" fill="var(--ink)"><title>{`${d.week} 起：${d.count} 份，${money(d.amount)} 元`}</title></rect>
+            <text x={x + bw * 0.32} y={H - 10} textAnchor="middle" fontSize="10" fill="var(--muted)">{d.week.slice(5).replace('-', '/')}</text>
           </g>
         )
       })}

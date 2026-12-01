@@ -44,7 +44,7 @@ export default function App() {
   return (
     <div className="app">
       <header className="top">
-        <div className="brand">業務案件系統 <span className="muted small">千早數位｜試用版</span></div>
+        <div className="brand"><span className="seal" aria-hidden>案</span><div className="brand-name">業務案件系統<span className="small">千早數位｜試用版</span></div></div>
         <nav>{nav.map(([k, label, icon]) => <a key={k} href={`#/${k}`} className={page === k ? 'active' : ''}><span className="ico" aria-hidden>{icon}</span><span>{label}</span></a>)}</nav>
         <div className="who">
           <span className="today" title="題目設定的「今天」">今天 {meta.today}</span>

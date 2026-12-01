@@ -35,7 +35,7 @@ export default function CaseList({ meta, user }: { meta: Meta; user: User }) {
       <div className="pipeline">
         {STAGES.map((s, i) => <div key={s} className="stage"><div className="n">{counts[i]}</div><div>{s}</div></div>)}
       </div>
-      <table className="grid">
+      <table className="grid desk">
         <thead><tr><th>案件編號</th><th>客戶</th><th>窗口</th><th>負責業務</th><th>階段</th><th>狀態</th><th>提醒</th><th>最新報價</th><th>建立</th></tr></thead>
         <tbody>
           {shown.map(r => (
@@ -57,6 +57,21 @@ export default function CaseList({ meta, user }: { meta: Meta; user: User }) {
           ))}
         </tbody>
       </table>
+      <div className="case-cards">
+        {shown.map(r => (
+          <a key={r.id} className={`case-card st-${r.status}`} href={`#/cases/${r.id}`}>
+            <div className="cc-top"><span className="mono">{r.caseNo}{!r.isLegacy && <span className="chip new">新</span>}</span><StatusChip status={r.status} /></div>
+            <div className="cc-name">{r.clientCompany}</div>
+            <div className="cc-meta">{r.contactName}｜{r.owner}｜{r.stage}</div>
+            <div className="cc-tags">
+              {r.missingCount > 0 && <span className="chip warn">缺 {r.missingCount}</span>}
+              {r.conflictCount > 0 && <span className="chip info">衝突 {r.conflictCount}</span>}
+              {r.alertCount > 0 && <span className="chip danger">注意 {r.alertCount}</span>}
+              {r.latestQuote && <span className="small muted">{r.latestQuote}</span>}
+            </div>
+          </a>
+        ))}
+      </div>
     </div>
   )
 }
