@@ -8,6 +8,8 @@ using DealFlow.Infrastructure.Data;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Infrastructure;
+using Microsoft.EntityFrameworkCore.Storage;
 using Microsoft.IdentityModel.Tokens;
 
 // 這個系統的時間都是台灣時間的「日期」，不用 UTC 轉換
@@ -58,7 +60,13 @@ app.UseExceptionHandler(e => e.Run(async ctx =>
 using (var scope = app.Services.CreateScope())
 {
     var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
-    db.Database.EnsureCreated();
+    // Supabase 的 postgres 資料庫本來就有 auth、storage 等內建資料表，
+    // EnsureCreated() 會以為「已經建好」而跳過，所以改成自己檢查 Users 表在不在。
+    var usersTableExists = db.Database
+        .SqlQueryRaw<bool>("SELECT to_regclass('\"Users\"') IS NOT NULL AS \"Value\"")
+        .AsEnumerable().First();
+    if (!usersTableExists)
+        db.GetService<IRelationalDatabaseCreator>().CreateTables();
     // 第一次啟動自動匯入展示資料
     if (!db.Users.Any())
         await scope.ServiceProvider.GetRequiredService<ImportService>()
