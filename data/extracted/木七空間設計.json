@@ -1,0 +1,375 @@
+{
+ "錄音_1006_1100.txt": {
+  "ClientCompany": "拾穗文創有限公司",
+  "Aliases": [
+   "拾穗文創",
+   "Shisui Studio",
+   "拾穗"
+  ],
+  "ContactName": "黃詩涵",
+  "ContactEmail": "huang.sh@shisui-studio.example.com",
+  "ContactPhone": "02-2550-7731",
+  "Fields": {
+   "client_company": {
+    "Value": "拾穗文創有限公司",
+    "Quote": "關於拾穗文創有限公司迪化街的展示間"
+   },
+   "contact_name": {
+    "Value": "黃詩涵",
+    "Quote": "[00:06] 黃詩涵"
+   },
+   "contact_email": {
+    "Value": "huang.sh@shisui-studio.example.com",
+    "Quote": "信箱 huang.sh@shisui-studio.example.com"
+   },
+   "contact_phone": {
+    "Value": "02-2550-7731",
+    "Quote": "電話 02-2550-7731"
+   },
+   "site_type": {
+    "Value": "店面",
+    "Quote": "迪化街的展示間；這是品牌門面",
+    "Note": "推測：展示間歸為店面"
+   },
+   "site_address": {
+    "Value": "迪化街",
+    "Quote": "迪化街的展示間"
+   },
+   "total_ping": {
+    "Value": "25",
+    "Quote": "我們空間二十五坪"
+   },
+   "demo_ping": {
+    "Value": "10",
+    "Quote": "前半部原本的隔間要拆掉，大概十坪",
+    "Fuzzy": true
+   },
+   "elec_ping": {
+    "Value": "25",
+    "Quote": "水電、木作、油漆都整間做？／對，整間二十五坪都要"
+   },
+   "wood_ping": {
+    "Value": "25",
+    "Quote": "整間二十五坪都要。木作是展示櫃跟牆面"
+   },
+   "paint_ping": {
+    "Value": "25",
+    "Quote": "整間二十五坪都要"
+   },
+   "material_grade": {
+    "Value": "高",
+    "Quote": "要高等級，這是品牌門面"
+   },
+   "with_design": {
+    "Value": "1",
+    "Quote": "設計也要我們做？／要"
+   },
+   "start_date": {
+    "Value": "2026-11-16",
+    "Quote": "十一月十六號開工"
+   },
+   "target_finish_date": {
+    "Value": "2026-12-31",
+    "Quote": "十二月三十一號前完工"
+   },
+   "budget": {
+    "Value": "1100000",
+    "Quote": "一百一十萬以內，未稅"
+   }
+  }
+ },
+ "筆記_子毅_1008.txt": {
+  "ClientCompany": "拾穗文創有限公司",
+  "Aliases": [
+   "拾穗文創",
+   "Shisui Studio"
+  ],
+  "ContactName": "黃詩涵",
+  "ContactEmail": "",
+  "ContactPhone": "",
+  "Fields": {
+   "material_grade": {
+    "Value": "中",
+    "Quote": "材料用中等級應該就可以？（我自己的判斷，還沒問客戶）",
+    "SalesGuess": true
+   }
+  },
+  "ScopeInclude": [
+   "木作展示櫃含燈條"
+  ],
+  "Notes": [
+   "開工前要先送設計圖給客戶看"
+  ]
+ },
+ "錄音_1007_1600.txt": {
+  "ClientCompany": "白日咖啡有限公司",
+  "Aliases": [
+   "白日咖啡",
+   "白日咖啡二號店"
+  ],
+  "ContactName": "何品妍",
+  "ContactEmail": "ho.py@bairi-coffee.example.com",
+  "ContactPhone": "02-2731-9087",
+  "Fields": {
+   "client_company": {
+    "Value": "白日咖啡有限公司",
+    "Quote": "二號店的空間"
+   },
+   "contact_name": {
+    "Value": "何品妍",
+    "Quote": "[00:04] 何品妍"
+   },
+   "contact_email": {
+    "Value": "ho.py@bairi-coffee.example.com",
+    "Quote": "聯絡信箱是 ho.py@bairi-coffee.example.com 對嗎？／對"
+   },
+   "contact_phone": {
+    "Value": "02-2731-9087",
+    "Quote": "電話 02-2731-9087"
+   },
+   "site_type": {
+    "Value": "店面",
+    "Quote": "原本是服飾店…咖啡店"
+   },
+   "site_address": {
+    "Value": "大安區",
+    "Quote": "大安區這間"
+   },
+   "total_ping": {
+    "Value": "35",
+    "Quote": "房東給的是一百一十五平方公尺",
+    "Note": "115 m² ÷ 3.3058 = 34.79 → 35 坪"
+   },
+   "demo_ping": {
+    "Value": "35",
+    "Quote": "整間都拆，地板天花板都不要了"
+   },
+   "elec_ping": {
+    "Value": "35",
+    "Quote": "整間重拉，吧台那邊要加迴路"
+   },
+   "wood_ping": {
+    "Value": "20",
+    "Quote": "木作大概二十坪的範圍",
+    "Fuzzy": true
+   },
+   "paint_ping": {
+    "Value": "35",
+    "Quote": "油漆整間？／整間"
+   },
+   "material_grade": {
+    "Value": "中",
+    "Quote": "中等就好，不用太高級，但要耐用"
+   },
+   "with_design": {
+    "Value": "1",
+    "Quote": "要你們設計，我們沒有圖"
+   },
+   "start_date": {
+    "Value": "2026-11-02",
+    "Quote": "十一月二號交屋，那天就可以開工"
+   },
+   "target_finish_date": {
+    "Value": "2026-12-10",
+    "Quote": "最好十二月十號前"
+   },
+   "budget": {
+    "Value": "1200000",
+    "Quote": "裝潢全部，一百二十萬，未稅"
+   }
+  },
+  "ScopeExclude": [
+   "家具（客戶自購）",
+   "冷氣（房東已留）"
+  ]
+ },
+ "信件_J5.eml": {
+  "ClientCompany": "白日咖啡有限公司",
+  "Aliases": [
+   "白日咖啡"
+  ],
+  "ContactName": "何品妍",
+  "ContactEmail": "ho.py@bairi-coffee.example.com",
+  "ContactPhone": "",
+  "Fields": {
+   "target_finish_date": {
+    "Value": "2026-12-20",
+    "Quote": "完工日請改成 12/20"
+   }
+  },
+  "Notes": [
+   "客戶問「這樣應該就不用趕工了吧？」：請業務回覆（系統試算 11/2–12/20 工期 48 天，不到趕工門檻）"
+  ]
+ },
+ "筆記_沛涵_1013.txt": {
+  "ClientCompany": "恆青聯合會計師事務所",
+  "Aliases": [
+   "恆青會計師事務所",
+   "恆青"
+  ],
+  "ContactName": "周家瑋",
+  "ContactEmail": "chou.cw@hengqing-cpa.example.com",
+  "ContactPhone": "02-2709-6612",
+  "Fields": {
+   "client_company": {
+    "Value": "恆青聯合會計師事務所",
+    "Quote": "恆青聯合會計師事務所 周家瑋（行政經理）"
+   },
+   "contact_name": {
+    "Value": "周家瑋",
+    "Quote": "周家瑋（行政經理）"
+   },
+   "contact_email": {
+    "Value": "chou.cw@hengqing-cpa.example.com",
+    "Quote": "chou.cw@hengqing-cpa.example.com"
+   },
+   "contact_phone": {
+    "Value": "02-2709-6612",
+    "Quote": "02-2709-6612"
+   },
+   "site_type": {
+    "Value": "辦公室",
+    "Quote": "辦公室 60 坪"
+   },
+   "site_address": {
+    "Value": "松山區",
+    "Quote": "松山區"
+   },
+   "total_ping": {
+    "Value": "60",
+    "Quote": "辦公室 60 坪"
+   },
+   "demo_ping": {
+    "Value": "0",
+    "Quote": "不用拆除（毛胚交屋）"
+   },
+   "elec_ping": {
+    "Value": "60",
+    "Quote": "水電整間 60 坪"
+   },
+   "paint_ping": {
+    "Value": "60",
+    "Quote": "油漆整間"
+   },
+   "wood_ping": {
+    "Value": "30",
+    "Quote": "木作 30 坪（櫃子、會議室隔間）"
+   },
+   "material_grade": {
+    "Value": "標準",
+    "Quote": "標準等級即可"
+   },
+   "with_design": {
+    "Value": "0",
+    "Quote": "不用設計，他們有建築師的圖"
+   },
+   "start_date": {
+    "Value": "2027-01-04",
+    "Quote": "明年 1/4 開工"
+   },
+   "target_finish_date": {
+    "Value": "2027-02-05",
+    "Quote": "完工：農曆年前（要再問確切日期）",
+    "Fuzzy": true,
+    "Note": "2027 農曆除夕是 2/5"
+   },
+   "budget": {
+    "Value": "1500000",
+    "Quote": "預算 150 萬未稅"
+   }
+  }
+ },
+ "信件_K2.eml": {
+  "ClientCompany": "恆青聯合會計師事務所",
+  "Aliases": [
+   "恆青聯合會計師事務所"
+  ],
+  "ContactName": "周家瑋",
+  "ContactEmail": "chou.cw@hengqing-cpa.example.com",
+  "ContactPhone": "",
+  "Fields": {
+   "start_date": {
+    "Value": "2027-01-04",
+    "Quote": "明年 1 月 4 日開工"
+   },
+   "target_finish_date": {
+    "Value": "2027-02-05",
+    "Quote": "農曆年前完工",
+    "Fuzzy": true,
+    "Note": "10/13 寄的信，「農曆年前」→ 2027 除夕 2/5"
+   }
+  },
+  "Notes": [
+   "建築師平面圖以雲端連結提供，報價前請業務確認圖面"
+  ]
+ },
+ "信件_L7.eml": {
+  "ClientCompany": "北辰牙醫診所",
+  "Aliases": [
+   "北辰牙醫"
+  ],
+  "ContactName": "許立文",
+  "ContactEmail": "hsu.lw@beichen-dental.example.com",
+  "ContactPhone": "02-2932-4417",
+  "Fields": {
+   "client_company": {
+    "Value": "北辰牙醫診所",
+    "Quote": "文山區的北辰牙醫診所"
+   },
+   "contact_name": {
+    "Value": "許立文",
+    "Quote": "北辰牙醫診所 許立文"
+   },
+   "contact_email": {
+    "Value": "hsu.lw@beichen-dental.example.com",
+    "Quote": "寄件者 hsu.lw@beichen-dental.example.com"
+   },
+   "contact_phone": {
+    "Value": "02-2932-4417",
+    "Quote": "02-2932-4417"
+   },
+   "site_type": {
+    "Value": "店面",
+    "Quote": "診間與候診區",
+    "Note": "推測：診所歸為店面，請業務確認"
+   },
+   "site_address": {
+    "Value": "文山區",
+    "Quote": "文山區的北辰牙醫診所"
+   },
+   "total_ping": {
+    "Value": "40",
+    "Quote": "診間與候診區約 40 坪",
+    "Fuzzy": true
+   },
+   "elec_ping": {
+    "Value": "40",
+    "Quote": "水電與油漆整間"
+   },
+   "paint_ping": {
+    "Value": "40",
+    "Quote": "水電與油漆整間"
+   },
+   "wood_ping": {
+    "Value": "15",
+    "Quote": "木作約 15 坪（櫃台與收納）",
+    "Fuzzy": true
+   },
+   "material_grade": {
+    "Value": "中",
+    "Quote": "材料中等級"
+   },
+   "with_design": {
+    "Value": "1",
+    "Quote": "需要設計"
+   },
+   "target_finish_date": {
+    "Value": "2027-02-28",
+    "Quote": "希望明年 2 月 28 日前完工"
+   }
+  },
+  "Notes": [
+   "開工時間與預算客戶想先聽聽我們的建議：追問時可附上建議"
+  ]
+ }
+}

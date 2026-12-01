@@ -1,0 +1,26 @@
+# Render Blueprint：後端 API（含前端畫面）。金鑰類設定在 Render 後台填，不寫在這裡。
+services:
+  - type: web
+    name: dealflow-api
+    runtime: docker
+    plan: free
+    region: singapore
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz
+    envVars:
+      - key: ConnectionStrings__Default
+        sync: false
+      - key: Jwt__Key
+        generateValue: true
+      - key: Cors__Origins
+        sync: false
+      - key: Smtp__User
+        sync: false
+      - key: Smtp__Password
+        sync: false
+      - key: Smtp__TestInbox
+        sync: false
+      - key: DealFlow__DemoPassword
+        value: demo1234
+      - key: DealFlow__ShowDemoUsers
+        value: "true"

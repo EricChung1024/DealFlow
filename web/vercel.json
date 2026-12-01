@@ -1,0 +1,5 @@
+{
+  "framework": "vite",
+  "buildCommand": "tsc -b && vite build --outDir dist",
+  "outputDirectory": "dist"
+}

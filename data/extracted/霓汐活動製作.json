@@ -1,0 +1,366 @@
+{
+ "錄音_1012_1500.txt": {
+  "ClientCompany": "沐光科技股份有限公司",
+  "Aliases": [
+   "沐光",
+   "沐光科技"
+  ],
+  "ContactName": "馬欣怡",
+  "ContactEmail": "ma.hy@muguang-tech.example.com",
+  "ContactPhone": "03-578-2266",
+  "Fields": {
+   "client_company": {
+    "Value": "沐光科技股份有限公司",
+    "Quote": "謝謝沐光願意找我們"
+   },
+   "contact_name": {
+    "Value": "馬欣怡",
+    "Quote": "[00:07] 馬欣怡"
+   },
+   "contact_email": {
+    "Value": "ma.hy@muguang-tech.example.com",
+    "Quote": "信箱 ma.hy@muguang-tech.example.com"
+   },
+   "contact_phone": {
+    "Value": "03-578-2266",
+    "Quote": "電話 03-578-2266"
+   },
+   "event_name": {
+    "Value": "尾牙",
+    "Quote": "我們今年尾牙想換一家做"
+   },
+   "start_date": {
+    "Value": "2027-01-22",
+    "Quote": "一月二十二號，禮拜五晚上"
+   },
+   "venue": {
+    "Value": "信義會館三樓宴會廳",
+    "Quote": "信義會館三樓宴會廳，已經訂好了"
+   },
+   "guests": {
+    "Value": "350",
+    "Quote": "全公司加眷屬，三百五十人上下吧，名單還在統計",
+    "Fuzzy": true
+   },
+   "need_stage": {
+    "Value": "1",
+    "Quote": "舞台、音響、燈光都要我們準備嗎？／都要"
+   },
+   "need_sound": {
+    "Value": "1",
+    "Quote": "都要"
+   },
+   "need_light": {
+    "Value": "1",
+    "Quote": "燈光一定要好看"
+   },
+   "outdoor": {
+    "Value": "0",
+    "Quote": "室內活動，不用雨備"
+   },
+   "extra_halfdays": {
+    "Value": "1",
+    "Quote": "前一天下午進場…就是多半天的進場"
+   },
+   "exec_days": {
+    "Value": "1",
+    "Quote": "活動本身就一個晚上"
+   },
+   "closing_report": {
+    "Value": "1",
+    "Quote": "需要結案報告嗎？／要"
+   },
+   "budget": {
+    "Value": "260000",
+    "Quote": "硬體跟執行的部分，二十六萬以內，不含稅"
+   }
+  },
+  "ScopeExclude": [
+   "場地租金（客戶自付）",
+   "餐飲（飯店包辦）",
+   "主持人與表演節目（客戶自找）"
+  ]
+ },
+ "信件_E1.eml": {
+  "ClientCompany": "沐光科技股份有限公司",
+  "Aliases": [
+   "沐光科技"
+  ],
+  "ContactName": "馬欣怡",
+  "ContactEmail": "ma.hy@muguang-tech.example.com",
+  "ContactPhone": "",
+  "Fields": {
+   "guests": {
+    "Value": "420",
+    "Quote": "含眷屬總共 420 人，請以 420 人規劃"
+   }
+  }
+ },
+ "筆記_芷寧_1001.txt": {
+  "ClientCompany": "青禾社會福利基金會",
+  "Aliases": [
+   "青禾基金會",
+   "青禾"
+  ],
+  "ContactName": "簡佩君",
+  "ContactEmail": "chien.pc@qinghe-fdn.example.com",
+  "ContactPhone": "02-2311-0569",
+  "Fields": {
+   "client_company": {
+    "Value": "青禾社會福利基金會",
+    "Quote": "青禾基金會 簡佩君"
+   },
+   "contact_name": {
+    "Value": "簡佩君",
+    "Quote": "簡佩君 10/1"
+   },
+   "contact_email": {
+    "Value": "chien.pc@qinghe-fdn.example.com",
+    "Quote": "chien.pc@qinghe-fdn.example.com"
+   },
+   "contact_phone": {
+    "Value": "02-2311-0569",
+    "Quote": "02-2311-0569"
+   },
+   "event_name": {
+    "Value": "公益講座",
+    "Quote": "公益講座"
+   },
+   "start_date": {
+    "Value": "2026-11-07",
+    "Quote": "下個月第一個週六，下午",
+    "Note": "10/1 講的「下個月第一個週六」→ 2026-11-07"
+   },
+   "venue": {
+    "Value": "基金會一樓多功能教室",
+    "Quote": "基金會一樓多功能教室（室內）"
+   },
+   "outdoor": {
+    "Value": "0",
+    "Quote": "室內"
+   },
+   "guests": {
+    "Value": "150",
+    "Quote": "約 150 人",
+    "Fuzzy": true
+   },
+   "need_sound": {
+    "Value": "1",
+    "Quote": "要音響"
+   },
+   "need_light": {
+    "Value": "1",
+    "Quote": "要燈光"
+   },
+   "need_stage": {
+    "Value": "0",
+    "Quote": "不用舞台"
+   },
+   "extra_halfdays": {
+    "Value": "0",
+    "Quote": "當天進場"
+   },
+   "budget": {
+    "Value": "60000",
+    "Quote": "預算 6 萬未稅"
+   }
+  }
+ },
+ "信件_F6.eml": {
+  "ClientCompany": "青禾社會福利基金會",
+  "Aliases": [
+   "青禾社會福利基金會"
+  ],
+  "ContactName": "簡佩君",
+  "ContactEmail": "chien.pc@qinghe-fdn.example.com",
+  "ContactPhone": "",
+  "Fields": {
+   "guests": {
+    "Value": "150",
+    "Quote": "約 150 人",
+    "Fuzzy": true
+   },
+   "outdoor": {
+    "Value": "0",
+    "Quote": "室內"
+   },
+   "need_sound": {
+    "Value": "1",
+    "Quote": "需要音響"
+   },
+   "budget": {
+    "Value": "60000",
+    "Quote": "預算 6 萬元未稅"
+   },
+   "start_date": {
+    "Value": "2026-11-07",
+    "Quote": "日期下個月第一個週六下午",
+    "Note": "10/1 寄的信 → 2026-11-07"
+   }
+  },
+  "AssignedSales": "鄭承恩",
+  "Notes": [
+   "許芷寧 10/2 轉給鄭承恩：「你之後幫我跟」"
+  ]
+ },
+ "筆記_承恩_1006.txt": {
+  "ClientCompany": "青禾社會福利基金會",
+  "Aliases": [
+   "青禾"
+  ],
+  "ContactName": "簡佩君",
+  "ContactEmail": "",
+  "ContactPhone": "",
+  "Fields": {
+   "need_light": {
+    "Value": "0",
+    "Quote": "燈光不用了！教室本身燈夠亮，省預算"
+   },
+   "need_sound": {
+    "Value": "1",
+    "Quote": "音響還是要"
+   }
+  }
+ },
+ "錄音_1012_1130.txt": {
+  "ClientCompany": "北岸大學校友總會",
+  "Aliases": [
+   "北岸大學",
+   "校友總會"
+  ],
+  "ContactName": "王靜宜",
+  "ContactEmail": "",
+  "ContactPhone": "02-2366-5108",
+  "Fields": {
+   "client_company": {
+    "Value": "北岸大學校友總會",
+    "Quote": "北岸大學校友總會轉介我打給您",
+    "Note": "推測：出錢的是校友總會"
+   },
+   "contact_name": {
+    "Value": "王靜宜",
+    "Quote": "[00:06] 王靜宜"
+   },
+   "contact_phone": {
+    "Value": "02-2366-5108",
+    "Quote": "電話就打這支 02-2366-5108"
+   },
+   "event_name": {
+    "Value": "校友回娘家",
+    "Quote": "校友回娘家的活動"
+   },
+   "start_date": {
+    "Value": "2026-11-28",
+    "Quote": "十一月二十八號星期六"
+   },
+   "venue": {
+    "Value": "北岸大學中央草坪",
+    "Quote": "在學校中央草坪"
+   },
+   "outdoor": {
+    "Value": "1",
+    "Quote": "戶外，白天辦"
+   },
+   "guests": {
+    "Value": "1200",
+    "Quote": "今年應該一千二上下",
+    "Fuzzy": true
+   },
+   "need_stage": {
+    "Value": "1",
+    "Quote": "舞台跟音響要"
+   },
+   "need_sound": {
+    "Value": "1",
+    "Quote": "舞台跟音響要"
+   },
+   "need_light": {
+    "Value": "0",
+    "Quote": "白天不用燈光"
+   },
+   "extra_halfdays": {
+    "Value": "0",
+    "Quote": "當天早上就好，學校不讓前一天進"
+   },
+   "budget": {
+    "Value": "400000",
+    "Quote": "總會給的是四十萬，未稅"
+   }
+  },
+  "Notes": [
+   "客戶說信箱晚點傳，目前沒有信箱：系統無法寄追問信，請業務打電話"
+  ]
+ },
+ "筆記_昱辰_1013.txt": {
+  "ClientCompany": "拓岳建設股份有限公司",
+  "Aliases": [
+   "拓岳建設",
+   "拓岳"
+  ],
+  "ContactName": "林冠霖",
+  "ContactEmail": "lin.kl@tuoyue-build.example.com",
+  "ContactPhone": "02-8780-3355",
+  "Fields": {
+   "client_company": {
+    "Value": "拓岳建設股份有限公司",
+    "Quote": "拓岳建設股份有限公司 林冠霖"
+   },
+   "contact_name": {
+    "Value": "林冠霖",
+    "Quote": "林冠霖 10/13"
+   },
+   "contact_email": {
+    "Value": "lin.kl@tuoyue-build.example.com",
+    "Quote": "lin.kl@tuoyue-build.example.com"
+   },
+   "contact_phone": {
+    "Value": "02-8780-3355",
+    "Quote": "02-8780-3355"
+   },
+   "event_name": {
+    "Value": "新案開工典禮",
+    "Quote": "新案開工典禮"
+   },
+   "start_date": {
+    "Value": "2026-12-12",
+    "Quote": "12/12（六）上午"
+   },
+   "venue": {
+    "Value": "林口基地現場",
+    "Quote": "地點：林口基地現場，戶外"
+   },
+   "outdoor": {
+    "Value": "1",
+    "Quote": "戶外"
+   },
+   "guests": {
+    "Value": "250",
+    "Quote": "來賓 250 人（含貴賓、媒體）"
+   },
+   "need_stage": {
+    "Value": "1",
+    "Quote": "舞台、音響、燈光都要"
+   },
+   "need_sound": {
+    "Value": "1",
+    "Quote": "舞台、音響、燈光都要"
+   },
+   "need_light": {
+    "Value": "1",
+    "Quote": "舞台、音響、燈光都要（有記者拍照）"
+   },
+   "extra_halfdays": {
+    "Value": "2",
+    "Quote": "前一天整天進場搭台（＝2 個半天）"
+   },
+   "closing_report": {
+    "Value": "0",
+    "Quote": "不用結案報告"
+   },
+   "budget": {
+    "Value": "230000",
+    "Quote": "預算 23 萬未稅"
+   }
+  }
+ }
+}
