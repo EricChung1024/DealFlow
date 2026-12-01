@@ -76,3 +76,15 @@ export async function download(path: string, fileName: string) {
 
 export const money = (n: number) => n.toLocaleString('zh-TW')
 export const pct = (n: number) => (n * 100).toFixed(1) + '%'
+
+export interface Dashboard {
+  today: string
+  kpi: { open: number; newThisWeek: number; winRate: number | null; won: number; lost: number; quotedAmount: number; overdue: number; pendingApproval: number; incomplete: number }
+  stages: { stage: string; count: number }[]
+  statuses: { status: string; count: number }[]
+  sales: { name: string; open: number; won: number; lost: number; quoted: number }[]
+  trend: { week: string; count: number; amount: number }[]
+  overdue: { caseId: number; caseNo: string; clientCompany: string; owner: string; due: string; state: string }[]
+  expiring: { caseId: number; caseNo: string; clientCompany: string; owner: string; quoteNo: string; validUntil: string; price: number; expired: boolean }[]
+  pending: { caseId: number; caseNo: string; clientCompany: string; quoteNo: string; price: number }[]
+}

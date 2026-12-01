@@ -7,12 +7,13 @@ import Outbox from './pages/Outbox'
 import Weekly from './pages/Weekly'
 import Settings from './pages/Settings'
 import Flow from './pages/Flow'
+import Dashboard from './pages/Dashboard'
 
 // 簡單的 #/路徑 導覽，不另外引入路由套件
 function useHash() {
-  const [hash, setHash] = useState(location.hash || '#/cases')
+  const [hash, setHash] = useState(location.hash || '#/dashboard')
   useEffect(() => {
-    const on = () => setHash(location.hash || '#/cases')
+    const on = () => setHash(location.hash || '#/dashboard')
     window.addEventListener('hashchange', on)
     return () => window.removeEventListener('hashchange', on)
   }, [])
@@ -38,20 +39,21 @@ export default function App() {
 
   const [, page, id] = hash.split('/')
   const nav = [
-    ['cases', '案件'], ['outbox', '寄件匣'], ['weekly', '主管週報'], ['flow', '流程圖'], ['settings', '設定與規則'],
+    ['dashboard', '儀表板', '📊'], ['cases', '案件', '📁'], ['outbox', '寄件匣', '✉️'], ['weekly', '週報', '📰'], ['flow', '流程圖', '🧭'], ['settings', '設定', '⚙️'],
   ]
   return (
     <div className="app">
       <header className="top">
         <div className="brand">業務案件系統 <span className="muted small">千早數位｜試用版</span></div>
-        <nav>{nav.map(([k, label]) => <a key={k} href={`#/${k}`} className={page === k ? 'active' : ''}>{label}</a>)}</nav>
+        <nav>{nav.map(([k, label, icon]) => <a key={k} href={`#/${k}`} className={page === k ? 'active' : ''}><span className="ico" aria-hidden>{icon}</span><span>{label}</span></a>)}</nav>
         <div className="who">
           <span className="today" title="題目設定的「今天」">今天 {meta.today}</span>
           <span>{user.displayName}{user.companyCode ? `｜${meta.companies.find(c => c.code === user.companyCode)?.name}` : ''}</span>
-          <button className="link" onClick={() => { setToken(''); setUser(null); location.hash = '#/cases' }}>切換身分</button>
+          <button className="link" onClick={() => { setToken(''); setUser(null); location.hash = '#/dashboard' }}>切換身分</button>
         </div>
       </header>
       <main>
+        {page === 'dashboard' && <Dashboard meta={meta} user={user} />}
         {page === 'cases' && !id && <CaseList meta={meta} user={user} />}
         {page === 'cases' && id && <CaseView id={Number(id)} user={user} />}
         {page === 'outbox' && <Outbox meta={meta} />}

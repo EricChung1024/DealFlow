@@ -254,3 +254,84 @@ public class AdminController(IAppDbContext db, ImportService import, IConfigurat
     [HttpPost("reset-import")]
     public async Task<ImportSummary> ResetImport() => await import.ResetAndImportAsync(cfg["DealFlow:DemoPassword"] ?? "demo1234");
 }
+
+[Route("api/dashboard")]
+public class DashboardController(IAppDbContext db, CaseService cases, IConfigProvider config, IClock clock) : AppController(db)
+{
+    /// <summary>儀表板數字：全部由資料庫現有案件、報價、追問算出，沒有另外存一份。</summary>
+    [HttpGet]
+    public async Task<IActionResult> Get([FromQuery] string? company)
+    {
+        var a = await ActorAsync();
+        var q = Db.Cases.Include(c => c.Owner).Include(c => c.Quotes).Include(c => c.FollowUps).AsSplitQuery().AsQueryable();
+        if (!a.IsAdmin) q = q.Where(c => c.CompanyCode == a.Staff!.CompanyCode);
+        else if (!string.IsNullOrEmpty(company)) q = q.Where(c => c.CompanyCode == company);
+        var all = await q.ToListAsync();
+        var today = clock.Today;
+        var cal = new WorkdayCalendar(config.LoadRules().Holidays);
+
+        bool Closed(Case c) => c.Status is CaseStatuses.Won or CaseStatuses.Lost;
+        var open = all.Where(c => !Closed(c)).ToList();
+        var won = all.Count(c => c.Status == CaseStatuses.Won);
+        var lost = all.Count(c => c.Status == CaseStatuses.Lost);
+        var quotes = all.SelectMany(c => c.Quotes.Select(x => (Case: c, Quote: x))).Where(x => x.Quote.Status != QuoteStatuses.Superseded).ToList();
+
+        // 逾期追問
+        var cfgs = new Dictionary<string, Application.Config.IndustryConfig>();
+        var overdue = new List<object>();
+        foreach (var c in open)
+        {
+            if (!cfgs.TryGetValue(c.CompanyCode, out var cfg)) cfgs[c.CompanyCode] = cfg = await cases.ConfigForAsync(c.CompanyCode);
+            foreach (var f in c.FollowUps.Where(x => x.RepliedOn is null))
+            {
+                var (state, due) = FollowupRules.Evaluate(f, cfg.FollowupWorkdays, cal, today);
+                if (state is FollowupState.Overdue or FollowupState.DueToday)
+                    overdue.Add(new { caseId = c.Id, c.CaseNo, c.ClientCompany, owner = c.Owner?.Name ?? "", due, state = state == FollowupState.Overdue ? "逾期" : "今天到期" });
+            }
+        }
+        var expiring = quotes.Where(x => x.Quote.Status == QuoteStatuses.Sent && x.Case.Stage == Stages.Proposal && !Closed(x.Case))
+            .Select(x =>
+            {
+                var cfg = cfgs[x.Case.CompanyCode];
+                var until = x.Quote.ValidUntil == default ? x.Quote.QuoteDate.AddDays(cfg.QuoteValidDays) : x.Quote.ValidUntil;
+                return (x, until, left: until.DayNumber - today.DayNumber, remind: cfg.QuoteRemindDays);
+            })
+            .Where(t => t.left <= t.remind).OrderBy(t => t.until)
+            .Select(t => new { caseId = t.x.Case.Id, t.x.Case.CaseNo, t.x.Case.ClientCompany, owner = t.x.Case.Owner?.Name ?? "", t.x.Quote.QuoteNo, validUntil = t.until, price = t.x.Quote.Price, expired = t.left < 0 }).ToList();
+        var pending = quotes.Where(x => x.Quote.Status is QuoteStatuses.PendingApproval).Select(x => new { caseId = x.Case.Id, x.Case.CaseNo, x.Case.ClientCompany, x.Quote.QuoteNo, price = x.Quote.Price }).ToList();
+
+        // 每週報價金額（以報價日所屬週一分組）
+        static DateOnly Monday(DateOnly d) => d.AddDays(-(((int)d.DayOfWeek + 6) % 7));
+        var trend = quotes.GroupBy(x => Monday(x.Quote.QuoteDate)).OrderBy(g => g.Key)
+            .Select(g => new { week = g.Key, count = g.Count(), amount = g.Sum(x => x.Quote.Price) }).ToList();
+
+        var sales = all.GroupBy(c => c.Owner?.Name ?? "未指派").Select(g => new
+        {
+            name = g.Key,
+            open = g.Count(c => !Closed(c)),
+            won = g.Count(c => c.Status == CaseStatuses.Won),
+            lost = g.Count(c => c.Status == CaseStatuses.Lost),
+            quoted = g.SelectMany(c => c.Quotes).Where(x => x.Status != QuoteStatuses.Superseded).Sum(x => x.Price),
+        }).OrderByDescending(x => x.quoted).ToList();
+
+        return Ok(new
+        {
+            today,
+            kpi = new
+            {
+                open = open.Count,
+                newThisWeek = all.Count(c => c.CreatedOn > today.AddDays(-7)),
+                winRate = won + lost == 0 ? (double?)null : (double)won / (won + lost),
+                won, lost,
+                quotedAmount = quotes.Sum(x => x.Quote.Price),
+                overdue = overdue.Count,
+                pendingApproval = pending.Count,
+                incomplete = open.Count(c => c.Status == CaseStatuses.Incomplete),
+            },
+            stages = Stages.Flow.Select(s => new { stage = s, count = open.Count(c => c.Stage == s) }),
+            statuses = new[] { CaseStatuses.Incomplete, CaseStatuses.Lead, CaseStatuses.InProgress, CaseStatuses.Won, CaseStatuses.Lost }
+                .Select(s => new { status = s, count = all.Count(c => c.Status == s) }),
+            sales, trend, overdue, expiring, pending,
+        });
+    }
+}
