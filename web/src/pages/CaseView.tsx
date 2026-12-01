@@ -130,19 +130,57 @@ export default function CaseView({ id, user }: { id: number; user: User }) {
               ))}
             </section>
           )}
-          <section className="card">
-            <h3>來源素材（{c.sources.length}）</h3>
-            {c.sources.map(x => <div key={x.id} className="small row-line">{x.date.slice(0, 10)}｜{x.kind}｜{x.fileName}{x.ignoredReason && <span className="muted">（{x.ignoredReason}）</span>}</div>)}
-          </section>
-          <section className="card">
-            <h3>歷程</h3>
-            {c.history.map(h => (
-              <div key={h.id} className="small row-line">{h.at.slice(0, 16).replace('T', ' ')}｜{h.by}｜{h.fromStage !== h.toStage || h.fromStatus !== h.toStatus ? `${h.fromStage || '—'}/${h.fromStatus || '—'} → ${h.toStage}/${h.toStatus}` : ''} {h.note}</div>
-            ))}
-          </section>
+          <Timeline c={c} />
         </div>
       </div>
     </div>
+  )
+}
+
+type Ev = { at: string; kind: '素材' | '追問' | '報價' | '核准' | '階段'; title: string; detail?: string; muted?: boolean }
+
+function buildEvents(c: CaseDetail): Ev[] {
+  const ev: Ev[] = []
+  for (const x of c.sources) ev.push({ at: x.date, kind: '素材', title: `${x.kind}：${x.fileName}`, detail: x.ignoredReason ?? (x.salesName ? `業務 ${x.salesName}` : undefined), muted: !!x.ignoredReason })
+  for (const f of c.followUps) {
+    ev.push({ at: f.sentOn, kind: '追問', title: f.isLegacy ? '追問（舊資料）' : '追問信寄出', detail: `到期 ${f.due}` })
+    if (f.repliedOn) ev.push({ at: f.repliedOn, kind: '追問', title: '客戶已回覆' })
+  }
+  for (const q of c.quotes) {
+    ev.push({ at: q.quoteDate, kind: '報價', title: `${q.quoteNo} 建立`, detail: `未稅 ${money(q.price)}` })
+    for (const a of q.approvals) ev.push({ at: a.at, kind: '核准', title: `${a.approverName}（${a.level}）核准 ${q.quoteNo}`, detail: a.stillValid ? undefined : '改價後已失效', muted: !a.stillValid })
+    if (q.sentOn) ev.push({ at: q.sentOn, kind: '報價', title: `${q.quoteNo} 寄給客戶` })
+  }
+  for (const h of c.history) {
+    const move = h.fromStage !== h.toStage || h.fromStatus !== h.toStatus ? `${h.fromStage || '—'} → ${h.toStage}（${h.toStatus}）` : ''
+    ev.push({ at: h.at, kind: '階段', title: [h.by, move].filter(Boolean).join('｜') || h.by, detail: h.note || undefined })
+  }
+  return ev.sort((x, y) => (x.at < y.at ? 1 : x.at > y.at ? -1 : 0))
+}
+
+function Timeline({ c }: { c: CaseDetail }) {
+  const all = buildEvents(c)
+  const kinds = ['素材', '追問', '報價', '核准', '階段'] as const
+  const [on, setOn] = useState<string[]>([...kinds])
+  const shown = all.filter(e => on.includes(e.kind))
+  return (
+    <section className="card">
+      <h3>時間軸（{shown.length}）</h3>
+      <div className="tl-filter">
+        {kinds.map(k => <button key={k} className={`tl-chip k-${k} ${on.includes(k) ? 'on' : ''}`} aria-pressed={on.includes(k)}
+          onClick={() => setOn(on.includes(k) ? on.filter(x => x !== k) : [...on, k])}>{k}</button>)}
+      </div>
+      {shown.length === 0 ? <div className="empty">這個篩選下沒有紀錄。</div> : (
+        <ol className="timeline">
+          {shown.map((e, i) => (
+            <li key={i} className={`k-${e.kind} ${e.muted ? 'muted' : ''}`}>
+              <span className="tl-date">{e.at.slice(0, 10).slice(5).replace('-', '/')}{e.at.length > 10 && <i>{e.at.slice(11, 16)}</i>}</span>
+              <div><div className="tl-title">{e.title}</div>{e.detail && <div className="small muted">{e.detail}</div>}</div>
+            </li>
+          ))}
+        </ol>
+      )}
+    </section>
   )
 }
 

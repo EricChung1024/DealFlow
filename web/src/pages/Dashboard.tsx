@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { api, money, type Dashboard as D, type Meta, type User } from '../api'
 
-const STATUS_COLOR: Record<string, string> = { 待補資料: '#d49a3a', 線索: '#5d7f9f', 進行中: '#2f6b55', 已成交: '#c2402b', 未成交結案: '#a59d8c' }
+const STATUS_COLOR: Record<string, string> = { 待補資料: '#d49a3a', 線索: '#5d7f9f', 進行中: '#2f6b55', 已成交: '#2747c9', 未成交結案: '#a59d8c' }
 const wan = (n: number) => (n >= 1e8 ? (n / 1e8).toFixed(1) + ' 億' : n >= 1e4 ? Math.round(n / 1e4).toLocaleString('zh-TW') + ' 萬' : money(n))
 
 function Kpi({ label, value, sub, tone, href }: { label: string; value: string; sub?: string; tone?: string; href?: string }) {
